@@ -379,7 +379,7 @@ mode parameter for file specified in sshd_config_banner
 
 sshd_config_revokedkeys
 -----------------------
-RevokedKeys option in sshd_config. Path to file containing revoked SSH public keys.
+RevokedKeys option in sshd_config.  Path to file containing revoked SSH public keys.
 
 - *Default*: undef
 
@@ -391,7 +391,7 @@ File path for revocation keys file specified in sshd_config_revokedkeys.
 
 sshd_revoked_keys_content
 -------------------------
-content parameter for file specified in sshd_revoked_keys_file. Each line should follow format: `revoked [key-type] [base64-public-key]`
+content parameter for file specified in sshd_revoked_keys_file.  Each line should follow format:  `revoked [key-type] [base64-public-key]`
 
 - *Default*: undef
 
@@ -410,8 +410,6 @@ group parameter for file specified in sshd_revoked_keys_file.
 sshd_revoked_keys_mode
 ----------------------
 mode parameter for file specified in sshd_revoked_keys_file.
-
-- *Default*: '0644'
 
 - *Default*: '0644'
 
@@ -459,7 +457,7 @@ X11Forwarding in sshd_config. Specifies whether X11 forwarding is permitted.
 
 sshd_x11_use_localhost
 ----------------------
-X11UseLocalhost in sshd_config. Specifies if sshd should bind the X11 forwarding server 
+X11UseLocalhost in sshd_config. Specifies if sshd should bind the X11 forwarding server
 to the loopback address or to the wildcard address.
 
 - *Default*: 'yes'

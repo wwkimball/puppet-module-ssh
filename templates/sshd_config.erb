@@ -283,6 +283,6 @@ TrustedUserCAKeys <%= @sshd_config_trustedusercakeys_real %>
 <% if @sshd_config_authorized_principals_file_real -%>
 AuthorizedPrincipalsFile <%= @sshd_config_authorized_principals_file_real %>
 <% end -%>
-<% if @sshd_config_revokedkeys -%>
-RevokedKeys <%= @sshd_config_revokedkeys %>
+<% if @sshd_revoked_keys_content -%>
+RevokedKeys <%= @sshd_config_path_dirname %>/ssh_revocation_keys.d/revoked_keys
 <% end -%>

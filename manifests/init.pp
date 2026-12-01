@@ -72,12 +72,10 @@ class ssh (
   $sshd_banner_group                      = 'root',
   $sshd_banner_mode                       = '0644',
   $sshd_config_xauth_location             = 'USE_DEFAULTS',
-  $sshd_config_revokedkeys                = undef,
-  $sshd_revoked_keys_file                 = undef,
   $sshd_revoked_keys_content              = undef,
   $sshd_revoked_keys_owner                = 'root',
   $sshd_revoked_keys_group                = 'root',
-  $sshd_revoked_keys_mode                 = '0644',
+  $sshd_revoked_keys_mode                 = '0640',
   $sshd_config_subsystem_sftp             = 'USE_DEFAULTS',
   $sshd_kerberos_authentication           = undef,
   $sshd_password_authentication           = 'yes',
@@ -516,6 +514,9 @@ class ssh (
     default: { $sshd_config_authorized_principals_file_real = $sshd_config_authorized_principals_file }
   }
 
+  # Derive sshd config directory for revocation keys
+  $sshd_config_path_dirname = inline_template("<%= File.dirname(@sshd_config_path) %>")
+
   # validate params
   if $ssh_config_ciphers != undef {
     validate_array($ssh_config_ciphers)
@@ -598,12 +599,7 @@ class ssh (
     fail('ssh::sshd_config_banner must be set to be able to use sshd_banner_content.')
   }
 
-  if $sshd_config_revokedkeys != undef {
-    validate_absolute_path($sshd_config_revokedkeys)
-  }
-  if $sshd_revoked_keys_content != undef and $sshd_revoked_keys_file == undef {
-    fail('ssh::sshd_revoked_keys_file must be set to be able to use sshd_revoked_keys_content.')
-  }
+  # No additional validation needed for revocation keys
 
   validate_re($ssh_gssapiauthentication, '^(yes|no)$', "ssh::ssh_gssapiauthentication may be either 'yes' or 'no' and is set to <${ssh_gssapiauthentication}>.")
 
@@ -929,15 +925,28 @@ class ssh (
   }
 
 
-  if $sshd_config_revokedkeys != undef and $sshd_revoked_keys_file != undef and $sshd_revoked_keys_content != undef {
+  if $sshd_revoked_keys_content != undef {
+    # Derive revocation file path from sshd_config_path
+    $sshd_revoked_keys_dir = "${sshd_config_path_dirname}/ssh_revocation_keys.d"
+    $sshd_revoked_keys_path = "${sshd_revoked_keys_dir}/revoked_keys"
+
+    file { 'sshd_revoked_keys_dir' :
+      ensure  => directory,
+      path    => $sshd_revoked_keys_dir,
+      owner   => 'root',
+      group   => 'root',
+      mode    => '0755',
+      require => Package[$packages_real],
+    }
+
     file { 'sshd_revoked_keys' :
       ensure  => file,
-      path    => $sshd_revoked_keys_file,
+      path    => $sshd_revoked_keys_path,
       owner   => $sshd_revoked_keys_owner,
       group   => $sshd_revoked_keys_group,
       mode    => $sshd_revoked_keys_mode,
       content => $sshd_revoked_keys_content,
-      require => Package[$packages_real],
+      require => File['sshd_revoked_keys_dir'],
     }
   }
   if $manage_root_ssh_config_real == true {

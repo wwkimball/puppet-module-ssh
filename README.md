@@ -377,41 +377,29 @@ sshd_banner_mode
 ----------------
 mode parameter for file specified in sshd_config_banner
 
-sshd_config_revokedkeys
------------------------
-RevokedKeys option in sshd_config.  Path to file containing revoked SSH public keys.
-
-- *Default*: undef
-
-sshd_revoked_keys_file
-----------------------
-File path for revocation keys file specified in sshd_config_revokedkeys.
-
-- *Default*: undef
-
 sshd_revoked_keys_content
 -------------------------
-content parameter for file specified in sshd_revoked_keys_file.  Each line should follow format:  `revoked [key-type] [base64-public-key]`
+Content for SSH key revocation file. When set, creates `/etc/ssh/ssh_revocation_keys.d/revoked_keys` (or derived from sshd_config_path). Each line should follow format: `revoked [key-type] [base64-public-key]`. File is only created when this parameter is set.
 
 - *Default*: undef
 
 sshd_revoked_keys_owner
 -----------------------
-owner parameter for file specified in sshd_revoked_keys_file.
+owner parameter for revocation keys file.
 
 - *Default*: 'root'
 
 sshd_revoked_keys_group
 -----------------------
-group parameter for file specified in sshd_revoked_keys_file.
+group parameter for revocation keys file.
 
 - *Default*: 'root'
 
 sshd_revoked_keys_mode
 ----------------------
-mode parameter for file specified in sshd_revoked_keys_file.
+mode parameter for revocation keys file.
 
-- *Default*: '0644'
+- *Default*: '0640'
 
 sshd_config_xauth_location
 --------------------------

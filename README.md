@@ -379,7 +379,7 @@ mode parameter for file specified in sshd_config_banner
 
 sshd_revoked_keys_content
 -------------------------
-Content for SSH key revocation file. When set, creates `/etc/ssh/ssh_revocation_keys.d/revoked_keys` (or derived from sshd_config_path). Each line should follow format: `revoked [key-type] [base64-public-key]`. File is only created when this parameter is set.
+Content for SSH key revocation file.  When set, creates `/etc/ssh/ssh_revocation_keys.d/revoked_keys` (path derived from sshd_config_path).  Each line should follow format: `revoked [key-type] [base64-public-key]`.  File is only created when this parameter is set.
 
 - *Default*: undef
 

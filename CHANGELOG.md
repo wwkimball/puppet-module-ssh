@@ -1,3 +1,9 @@
+### v3.57.2 - 2026-11-30
+  * Add support for SSH key revocation via `sshd_revoked_keys_file` parameter
+    to manage revoked host keys in sshd_config
+  * Remove deprecated ServerKeyBits parameter and configuration to eliminate
+    "Deprecated options in SSH config" warning messages
+
 ### v3.57.0 - 2017-12-10
   * Add support for AuthenticationMethods and AllowAgentForwarding
     options in sshd_config

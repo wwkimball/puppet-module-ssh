@@ -72,6 +72,12 @@ class ssh (
   $sshd_banner_group                      = 'root',
   $sshd_banner_mode                       = '0644',
   $sshd_config_xauth_location             = 'USE_DEFAULTS',
+  $sshd_config_revokedkeys                = undef,
+  $sshd_revoked_keys_file                 = undef,
+  $sshd_revoked_keys_content              = undef,
+  $sshd_revoked_keys_owner                = 'root',
+  $sshd_revoked_keys_group                = 'root',
+  $sshd_revoked_keys_mode                 = '0644',
   $sshd_config_subsystem_sftp             = 'USE_DEFAULTS',
   $sshd_kerberos_authentication           = undef,
   $sshd_password_authentication           = 'yes',
@@ -592,6 +598,13 @@ class ssh (
     fail('ssh::sshd_config_banner must be set to be able to use sshd_banner_content.')
   }
 
+  if $sshd_config_revokedkeys != undef {
+    validate_absolute_path($sshd_config_revokedkeys)
+  }
+  if $sshd_revoked_keys_content != undef and $sshd_revoked_keys_file == undef {
+    fail('ssh::sshd_revoked_keys_file must be set to be able to use sshd_revoked_keys_content.')
+  }
+
   validate_re($ssh_gssapiauthentication, '^(yes|no)$', "ssh::ssh_gssapiauthentication may be either 'yes' or 'no' and is set to <${ssh_gssapiauthentication}>.")
 
   if $ssh_gssapidelegatecredentials != undef {
@@ -915,6 +928,18 @@ class ssh (
     }
   }
 
+
+  if $sshd_config_revokedkeys != undef and $sshd_revoked_keys_file != undef and $sshd_revoked_keys_content != undef {
+    file { 'sshd_revoked_keys' :
+      ensure  => file,
+      path    => $sshd_revoked_keys_file,
+      owner   => $sshd_revoked_keys_owner,
+      group   => $sshd_revoked_keys_group,
+      mode    => $sshd_revoked_keys_mode,
+      content => $sshd_revoked_keys_content,
+      require => Package[$packages_real],
+    }
+  }
   if $manage_root_ssh_config_real == true {
 
     include ::common

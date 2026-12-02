@@ -1,4 +1,6 @@
 ### v3.57.2 - 2026-11-30
+  * Fix SSH key revocation file format: remove invalid "revoked" prefix from entries
+  * Correct sshd_revoked_keys_content documentation to reflect OpenSSH RevokedKeys format
   * Add support for SSH key revocation via `sshd_revoked_keys_file` parameter
     to manage revoked host keys in sshd_config
   * Remove deprecated ServerKeyBits parameter and configuration to eliminate
